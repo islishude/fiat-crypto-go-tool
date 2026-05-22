@@ -8,7 +8,7 @@ RUN git clone --depth 1 --branch v0.1.6 --recursive https://github.com/mit-plv/f
 RUN eval $(opam env) && make -j4 standalone-ocaml SKIP_BEDROCK2=1
 # Copy all /fiat-crypto/src/ExtractionOCaml/* executables to /usr/local/bin/
 WORKDIR /fiat-crypto-tools
-RUN find src/ExtractionOCaml -type f -executable -exec cp {} /fiat-crypto-tools/ \;
+RUN find /fiat-crypto/src/ExtractionOCaml -type f -executable -exec cp {} /fiat-crypto-tools/ \;
 
 FROM gcr.io/distroless/base-debian13:latest
 COPY --from=fiat-crypto /fiat-crypto-tools/* /usr/local/bin/
