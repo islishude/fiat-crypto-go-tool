@@ -1,4 +1,4 @@
-FROM golang:1.26.4-trixie AS addchain
+FROM golang:1.27.0-trixie AS addchain
 RUN go install github.com/mmcloughlin/addchain/cmd/addchain@v0.4.0
 
 FROM debian:13 AS fiat-crypto
